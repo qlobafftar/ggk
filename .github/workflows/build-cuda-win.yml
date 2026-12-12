@@ -33,10 +33,18 @@ jobs:
       - name: Build CUDA wheel for sm_61 (GTX 1050)
         env:
           GGK_CUDA: "1"
-          CMAKE_CUDA_ARCHITECTURES: "61"
+          GGK_BUILD_NO_ISOLATION: "1"
           CMAKE_ARGS: "-DCMAKE_CUDA_ARCHITECTURES=61 -DGGK_CUDA=ON"
         run: |
-          python -m build --wheel --outdir dist
+          python -m pip install scikit-build-core ninja
+          if exist build-wheel.bat (
+            call build-wheel.bat
+          ) else (
+            pip download --no-binary :all: --no-deps ggk
+            tar -xzf ggk-*.tar.gz
+            cd ggk-*
+            python -m build --wheel --no-isolation --outdir ..\dist
+          )
 
       - name: Upload wheel artifact
         uses: actions/upload-artifact@v4
