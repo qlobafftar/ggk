@@ -38,12 +38,10 @@ jobs:
           CMAKE_ARGS: "-DCMAKE_CUDA_ARCHITECTURES=61 -DGGK_CUDA=ON"
         run: |
           python -m pip install scikit-build-core ninja
-          if exist build-wheel.bat (
-            call build-wheel.bat
-          ) else (
-            pip download --no-binary :all: --no-deps ggk
-            tar -xzf ggk-*.tar.gz
-            cd ggk-*
+          pip download --no-binary :all: --no-deps ggk
+          python -c "import glob, tarfile; tarfile.open(glob.glob('ggk-*.tar.gz')[0]).extractall()"
+          for /d %%D in (ggk-*) do (
+            cd "%%D"
             python -m build --wheel --no-isolation --outdir ..\dist
           )
 
