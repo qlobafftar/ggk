@@ -31,6 +31,7 @@ jobs:
           python -m pip install --upgrade pip build wheel setuptools cmake ninja
 
       - name: Build CUDA wheel for sm_61 (GTX 1050)
+        shell: cmd
         env:
           GGK_CUDA: "1"
           GGK_BUILD_NO_ISOLATION: "1"
